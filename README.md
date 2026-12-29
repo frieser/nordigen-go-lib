@@ -112,3 +112,10 @@ func CatchRedirect(port string, ch chan bool) {
 }
 
 ```
+
+## Testing
+
+Run `go test -run '^TestV2' ./...` to exercise the v2 client with in-memory
+HTTP responses. These tests require no credentials or network access.
+The full suite (`go test ./...`) also runs live token tests when both
+`NORDIGEN_SECRET_ID` and `NORDIGEN_SECRET_KEY` are set.

@@ -154,7 +154,7 @@ func (c Client) fetchRequisitions(u *url.URL, allRequisitions *[]Requisition) er
 	if requisitions.Next != "" {
 		next, err := url.Parse(requisitions.Next)
 		if err != nil {
-			panic("requisitions pagination url is invalid")
+			return &APIError{resp.StatusCode, string(body), err}
 		}
 		// The client expects the URL to be just the path, mangle it here and
 		// append the query we got from the pagination URL.

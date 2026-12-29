@@ -35,7 +35,7 @@ func (c Client) CreateEndUserAgreement(eua EndUserAgreement) (EndUserAgreement, 
 	data, err := json.Marshal(eua)
 
 	if err != nil {
-		return EndUserAgreement{}, nil
+		return EndUserAgreement{}, err
 	}
 	req.Body = io.NopCloser(bytes.NewBuffer(data))
 
